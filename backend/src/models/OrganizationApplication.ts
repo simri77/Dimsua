@@ -11,6 +11,7 @@ export interface IOrganizationApplication extends Document {
   address: string;
   servicesOffered: string[];
   languages: string[];
+  referenceTokenHash: string;
   contactPerson: {
     name?: string;
     position?: string;
@@ -92,6 +93,11 @@ const organizationApplicationSchema = new Schema<IOrganizationApplication>(
         message: 'Languages must be non-empty strings',
       },
     },
+    referenceTokenHash: {
+      type: String,
+      required: true,
+      select: false,
+    },
     contactPerson: {
       name: { type: String, trim: true, maxlength: 100 },
       position: { type: String, trim: true, maxlength: 100 },
@@ -109,6 +115,7 @@ const organizationApplicationSchema = new Schema<IOrganizationApplication>(
 );
 
 organizationApplicationSchema.index({ email: 1 }, { unique: true });
+organizationApplicationSchema.index({ referenceTokenHash: 1 }, { unique: true, sparse: true });
 organizationApplicationSchema.index({ status: 1, createdAt: -1 });
 
 export const OrganizationApplication = mongoose.model<IOrganizationApplication>(

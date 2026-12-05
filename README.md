@@ -17,13 +17,15 @@ A multilingual, privacy-first platform where girls in rural Ethiopia can find ve
 
 ## Installation
 
-From the repository root:
+From the repository root (`Dimsua/`) to install dependencies for both apps:
 
 ```bash
-npm install
+npm run install:all
 ```
 
-> **Windows PowerShell note:** If `npm` fails with an execution policy error on `npm.ps1`, use `npm.cmd install` (or run from Command Prompt / Git Bash).
+Or install directly inside `backend/` and `frontend/` (each app is self-contained).
+
+> **Windows PowerShell note:** If `npm` fails with an execution policy error on `npm.ps1`, use `npm.cmd` (or run from Command Prompt / Git Bash).
 
 ---
 
@@ -113,15 +115,115 @@ Or open `http://localhost:5173` in a browser.
 
 ---
 
+## Run Backend and Frontend Separately
+
+Each folder (`backend/` and `frontend/`) is self-contained and can be installed and run on its own in separate terminals (or via `npm run dev` from the root `Dimsua/` as a shortcut).
+
+> **Note:** Start MongoDB first (`docker compose up -d` from the repo root `Dimsua/`, or configure your MongoDB Atlas URI in `backend/.env`).
+
+### Backend (Terminal 1)
+
+1. Move into the `backend/` folder:
+
+   ```bash
+   cd backend
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Create your local environment file (use `copy` in Windows CMD):
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   ```cmd
+   copy .env.example .env
+   ```
+
+4. Fill in the values in `backend/.env`:
+   - `MONGODB_URI`
+   - `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET`
+   - `CONTACT_ENCRYPTION_KEY`
+   - `TOKEN_HASH_PEPPER`
+   - `CORS_ORIGINS`
+
+5. Seed sample data *(first time only)*:
+
+   ```bash
+   npm run seed
+   ```
+
+6. Start the backend dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+- Runs at `http://localhost:5000`
+- Verify: `http://localhost:5000/api/health`
+
+### Frontend (Terminal 2)
+
+1. Move into the `frontend/` folder:
+
+   ```bash
+   cd frontend
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Create your local environment file (use `copy` in Windows CMD):
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   ```cmd
+   copy .env.example .env
+   ```
+
+4. Start the frontend dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+- Runs at `http://localhost:5173`
+
+---
+
+## Troubleshooting
+
+| Issue | Fix |
+| --- | --- |
+| `'tsx' is not recognized` | Run `npm install` inside `backend/`, then retry. |
+| `EADDRINUSE` | Port is already in use; close the other process or change `PORT` in `backend/.env`. |
+| MongoDB connection refused | MongoDB is not running or `MONGODB_URI` is incorrect. Start Docker (`docker compose up -d`) or verify your Atlas URI. |
+| PowerShell `npm.ps1` blocked | Use `npm.cmd` instead of `npm`, or run commands in Command Prompt / Git Bash. |
+
+---
+
 ## Useful Root Scripts
 
 | Command | Purpose |
 | --- | --- |
+| `npm run install:all` | Installs dependencies inside `backend/` and `frontend/` |
 | `npm run dev` | Runs `backend` (`tsx watch`) and `frontend` (`vite`) concurrently |
+| `npm run dev:backend` | Runs only the backend dev server |
+| `npm run dev:frontend` | Runs only the frontend dev server |
 | `npm run build` | Type-checks and builds `backend` (`dist/`) and `frontend` (`dist/`) |
-| `npm run lint` | Runs ESLint across all workspaces |
+| `npm run lint` | Runs ESLint in `backend/` and `frontend/` |
 | `npm run format:check` | Checks Prettier formatting |
-| `npm test` | Runs Vitest unit tests |
+| `npm test` | Runs Vitest unit tests in `backend/` and `frontend/` |
 | `npm run seed` | Seeds initial admin, verified organizations, org_admin, and sample questions |
 
 ---

@@ -17,10 +17,10 @@ export function sanitizeInputs(req: Request, _res: Response, next: NextFunction)
     req.body = sanitize(req.body);
   }
   if (req.query && typeof req.query === 'object') {
-    req.query = sanitize(req.query);
+    req.query = sanitize(req.query) as typeof req.query;
   }
   if (req.params && typeof req.params === 'object') {
-    req.params = sanitize(req.params);
+    req.params = sanitize(req.params) as typeof req.params;
   }
   next();
 }
@@ -34,7 +34,13 @@ export function validate(schemas: ValidationSchemas) {
       if (schemas.body) {
         const result = schemas.body.safeParse(req.body);
         if (!result.success) {
-          sendError(res, 400, 'VALIDATION_ERROR', 'Invalid request body', result.error.flatten().fieldErrors);
+          sendError(
+            res,
+            400,
+            'VALIDATION_ERROR',
+            'Invalid request body',
+            result.error.flatten().fieldErrors,
+          );
           return;
         }
         req.body = result.data;
@@ -43,7 +49,13 @@ export function validate(schemas: ValidationSchemas) {
       if (schemas.query) {
         const result = schemas.query.safeParse(req.query);
         if (!result.success) {
-          sendError(res, 400, 'VALIDATION_ERROR', 'Invalid query parameters', result.error.flatten().fieldErrors);
+          sendError(
+            res,
+            400,
+            'VALIDATION_ERROR',
+            'Invalid query parameters',
+            result.error.flatten().fieldErrors,
+          );
           return;
         }
         req.query = result.data;
@@ -52,7 +64,13 @@ export function validate(schemas: ValidationSchemas) {
       if (schemas.params) {
         const result = schemas.params.safeParse(req.params);
         if (!result.success) {
-          sendError(res, 400, 'VALIDATION_ERROR', 'Invalid route parameters', result.error.flatten().fieldErrors);
+          sendError(
+            res,
+            400,
+            'VALIDATION_ERROR',
+            'Invalid route parameters',
+            result.error.flatten().fieldErrors,
+          );
           return;
         }
         req.params = result.data;

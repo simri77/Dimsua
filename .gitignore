@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+dist/
+build/
+frontend/dev-dist/
+
+# Env files
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+
+# Logs & caches
+*.log
+npm-debug.log*
+.eslintcache
+coverage/
+.vitest/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
